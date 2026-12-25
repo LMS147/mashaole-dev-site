@@ -5,8 +5,7 @@
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 
   /* ---------------- Auto-updating footer year ---------------- */
-  const yearEl = $('#autoYear');
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  $$('#autoYear, .auto-year').forEach(el => { el.textContent = String(new Date().getFullYear()); });
 
   /* ---------------- Cloudflare email-obfuscation fallback ----------------
      Cloudflare's Scrape Shield rewrites mailto links into

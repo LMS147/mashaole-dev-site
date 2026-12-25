@@ -127,6 +127,11 @@ header nav {
 .nav-links a::after { display: none; }
 .nav-links a:hover, .nav-links a.active { color: var(--accent); }
 
+/* Mobile drawer pieces: the link list is transparent on desktop (links lay
+   out exactly as before); drawer chrome only appears in the mobile drawer. */
+.nav-list { display: contents; }
+.drawer-header, .drawer-divider, .drawer-socials, .drawer-footer, .drawer-arrow { display: none; }
+
 
 .nav-cta {
   font-family: var(--font-mono); font-weight: 500;
@@ -768,45 +773,105 @@ footer span:nth-child(2) { color: var(--accent); }
 @media (max-width: 860px) {
   .hamburger { display: flex; }
 
-  /* Dropdown panel under the header (reference pattern; same .active toggle/JS).
-     This <nav> is position:fixed, so the panel anchors to its bottom edge —
-     the blur pseudo-element above is inset:0 on the nav and does not cover it,
-     hence the panel carries its own translucent background + blur. */
+  /* Right-side sliding navigation drawer (85% width, page+overlay visible at left) */
   .nav-links {
-    position: absolute; top: 100%; left: 0; right: 0;
-    width: auto; height: auto;
-    max-height: calc(100dvh - 72px);
+    position: fixed; top: 0; right: 0;
+    width: min(85vw, 340px); height: 100dvh;
     z-index: 160;
-    flex-direction: column; justify-content: flex-start; align-items: stretch;
-    gap: .25rem;
-    padding: 1rem var(--gutter) 1.25rem;
-    background: rgba(10, 13, 20, .97);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 24px 40px rgba(0,0,0,.35);
-    transform: translateY(-8px);
-    opacity: 0;
+    flex-direction: column; align-items: stretch; justify-content: flex-start;
+    gap: 0;
+    padding: 0 0 1.25rem;
+    background: var(--surface-2);
+    border-left: 1px solid var(--line);
+    box-shadow: -24px 0 64px rgba(0,0,0,.45);
+    transform: translateX(102%);
     visibility: hidden;
-    transition: transform .3s var(--ease), opacity .3s var(--ease), visibility 0s linear .3s;
-    overscroll-behavior: contain;
-    overflow-y: auto;
+    transition: transform .32s var(--ease), visibility 0s linear .32s;
+    overflow-y: auto; overscroll-behavior: contain;
   }
   .nav-links.active {
-    transform: translateY(0);
-    opacity: 1;
+    transform: translateX(0);
     visibility: visible;
-    transition: transform .3s var(--ease), opacity .3s var(--ease), visibility 0s;
+    transition: transform .32s var(--ease);
   }
-
-  .nav-links a { font-size: 13px; letter-spacing: .1em; width: 100%; min-height: 44px; display: flex; align-items: center; padding-block: .5rem; }
-  .nav-links a::after { display: none; }
-  .nav-cta { text-align: center; justify-content: center; margin-top: .75rem; padding: .85rem 1.1rem !important; }
-
-  /* The hamburger animates to an X (aria-expanded), so no separate close button in the panel */
-  .close-btn { display: none; }
-
-  body.nav-open { overflow: visible; }
+  .drawer-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .6rem .75rem .6rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+    flex: none;
+  }
+  .drawer-brand {
+    font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: .02em;
+    color: var(--ink); text-decoration: none;
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .drawer-brand span { color: var(--accent); }
+  .drawer-brand:hover { color: var(--accent); }
+  .drawer-close {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; flex: none;
+    border: 1px solid transparent; border-radius: var(--radius);
+    background: transparent; color: var(--ink-2); cursor: pointer;
+    transition: background .15s var(--ease), color .15s var(--ease);
+  }
+  .drawer-close:hover { background: var(--surface-3); color: var(--accent); }
+  .drawer-close .material-symbols-outlined { font-size: 24px; }
+  .nav-list { display: flex; flex-direction: column; padding: .75rem .75rem 0; }
+  .nav-list a {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 54px; padding: .9rem 1rem;
+    border-radius: var(--radius);
+    font-family: var(--font-sans); font-size: 17px; font-weight: 600; letter-spacing: .01em;
+    color: var(--ink);
+  }
+  .nav-list a:hover { background: var(--surface-3); color: var(--ink); }
+  .nav-list a.active { color: var(--accent); background: rgba(0,229,255,.08); }
+  .nav-list a.nav-cta {
+    color: var(--ink) !important; background: transparent; border: 0; box-shadow: none;
+    padding: .9rem 1rem !important; margin: 0; text-align: left; transform: none;
+  }
+  .nav-list a.nav-cta:hover { background: var(--surface-3); }
+  .nav-list a.nav-cta.active { color: var(--accent) !important; background: rgba(0,229,255,.08); }
+  .drawer-arrow {
+    display: block; flex: none;
+    font-size: 20px; color: var(--muted);
+    transition: transform .15s var(--ease), color .15s var(--ease);
+  }
+  .nav-list a:hover .drawer-arrow { color: var(--accent); transform: translateX(3px); }
+  .nav-list a.active .drawer-arrow { color: var(--accent); }
+  .drawer-divider { display: block; height: 1px; background: var(--line); margin: 1rem 1.5rem; flex: none; }
+  .drawer-socials { display: flex; flex-direction: column; gap: .25rem; padding: 0 .75rem; }
+  .drawer-socials a {
+    display: flex; align-items: center; gap: .8rem;
+    min-height: 48px; padding: .65rem 1rem;
+    border-radius: var(--radius);
+    font-family: var(--font-sans); font-size: 15px; font-weight: 500;
+    color: var(--ink-2);
+  }
+  .drawer-socials a:hover { background: var(--surface-3); color: var(--ink); }
+  .drawer-socials a .material-symbols-outlined { font-size: 20px; color: var(--accent); flex: none; }
+  .drawer-socials a .drawer-ext { margin-left: auto; font-size: 16px; color: var(--muted); }
+  .drawer-footer {
+    display: block; margin-top: auto;
+    padding: 1.25rem 1.5rem .25rem;
+    border-top: 1px solid var(--line);
+  }
+  .drawer-tagline {
+    font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em;
+    color: var(--accent); margin-bottom: .45rem;
+  }
+  .drawer-copy { font-size: 12px; color: var(--muted); }
+  @keyframes drawerIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+  .nav-links.active .nav-list a, .nav-links.active .drawer-socials a { animation: drawerIn .35s var(--ease) both; }
+  .nav-links.active .nav-list a:nth-child(1) { animation-delay: .06s; }
+  .nav-links.active .nav-list a:nth-child(2) { animation-delay: .10s; }
+  .nav-links.active .nav-list a:nth-child(3) { animation-delay: .14s; }
+  .nav-links.active .nav-list a:nth-child(4) { animation-delay: .18s; }
+  .nav-links.active .nav-list a:nth-child(5) { animation-delay: .22s; }
+  .nav-links.active .drawer-socials a:nth-child(1) { animation-delay: .28s; }
+  .nav-links.active .drawer-socials a:nth-child(2) { animation-delay: .32s; }
+  .nav-links.active .drawer-socials a:nth-child(3) { animation-delay: .36s; }
+  body.nav-open { overflow: hidden; }
 }
 
 /* Timeline stacks on tablet and below */
