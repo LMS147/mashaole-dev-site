@@ -28,10 +28,11 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261225-layout">
-<link rel="stylesheet" href="../assets/css/pages.css?v=20261225-layout">
-<noscript><style>.reveal, .reveal * { opacity: 1 !important; transform: none !important; } .hero-badge, .hero-name, .hero-role, .hero-desc, .hero-actions, .hero-meta, .hero-image-frame, .hero-scroll { opacity: 1 !important; } @media (max-width: 860px) { .hamburger, .close-btn { display: none; } .nav-links { position: static; visibility: visible; transform: none; opacity: 1; width: 100%; height: auto; padding: 1rem; flex-direction: row; flex-wrap: wrap; gap: 1rem; } header { position: static; } nav { flex-wrap: wrap; } }</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Montserrat:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261225-faithful">
+<link rel="stylesheet" href="../assets/css/pages.css?v=20261225-faithful">
+<noscript><style>@media (max-width: 860px) { .hamburger, .close-btn { display: none; } .nav-links { position: static; visibility: visible; transform: none; opacity: 1; width: 100%; height: auto; padding: 1rem; flex-direction: row; flex-wrap: wrap; gap: 1rem; } header { position: static; } nav { flex-wrap: wrap; } }</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,34 +77,25 @@
 </head>
 
 <body>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
   <nav aria-label="Main navigation">
     <a href="../index.html" class="logo" aria-label="Mashaole Letsoalo — home">M<span>.</span>LETSOALO</a>
     <div class="nav-overlay" id="navOverlay" hidden></div>
     <div class="nav-links" id="navLinks">
-      <button class="close-btn" id="closeBtn" aria-label="Close menu">&#10005;</button>
       <a href="../index.html">Home</a><a href="../pages/about.html">About</a><a href="../pages/projects.html" aria-current="page" class="active">Projects</a><a href="../pages/experience.html">Experience</a><a href="../pages/contact.html" class="nav-cta">Contact</a>
     </div>
-    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
   </nav>
 </header>
 <main id="main" class="page-main">
 <section class="page-hero">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-glow2" aria-hidden="true"></div>
   <div class="page-hero-inner">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../pages/projects.html">Projects</a></li><li aria-current="page">StudyTrack</li></ol></nav>
     <p class="card-cat" style="margin-bottom:.75rem">Mobile Application · Android</p>
     <h1 class="page-title">StudyTrack — AI-Powered Study &amp; Task Planner</h1>
     <p class="page-lead">StudyTrack is a native Android app for organising coursework, planning study sessions and revising. Students manage subjects and deadlines, follow a weekly timetable, review flashcards — and can ask an AI study assistant for help.</p>
-    <div class="btn-row"><a href="https://github.com/LMS147/StudyTrack" target="_blank" rel="noopener" class="btn-primary">View Source Code <span aria-hidden="true">&#8599;</span></a><a href="../pages/projects.html" class="btn-ghost">Back to Projects</a></div>
+    <div class="btn-row"><a href="https://github.com/LMS147/StudyTrack" target="_blank" rel="noopener" class="btn-primary">View Source Code <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a><a href="../pages/projects.html" class="btn-ghost">Back to Projects</a></div>
     <dl class="case-meta">
       <div class="case-meta-item"><dt>Category</dt><dd>Mobile Application · Android</dd></div>
       <div class="case-meta-item"><dt>Status</dt><dd>Public source on GitHub</dd></div>
@@ -181,8 +173,8 @@
         
         <ul class="skill-tags card-tags"><li class="skill-tag">Kotlin</li><li class="skill-tag">Room</li><li class="skill-tag">MVVM</li><li class="skill-tag">MPAndroidChart</li></ul>
         <div class="card-links">
-          <a class="card-link" href="../projects/fintrack-pro.html" aria-label="View the FinTrack Pro case study">View Case Study <span aria-hidden="true">&#8594;</span></a>
-          <a class="card-link card-link--muted" href="https://github.com/LMS147/FinTrack_Pro" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
+          <a class="card-link" href="../projects/fintrack-pro.html" aria-label="View the FinTrack Pro case study">View Case Study <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+          <a class="card-link card-link--muted" href="https://github.com/LMS147/FinTrack_Pro" target="_blank" rel="noopener">GitHub <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
         </div>
       </article>
 <article class="project-card">
@@ -193,8 +185,8 @@
         
         <ul class="skill-tags card-tags"><li class="skill-tag">ASP.NET Core 8</li><li class="skill-tag">Identity</li><li class="skill-tag">EPPlus</li><li class="skill-tag">iText7</li></ul>
         <div class="card-links">
-          <a class="card-link" href="../projects/contract-claim-system.html" aria-label="View the Contract Monthly Claim System case study">View Case Study <span aria-hidden="true">&#8594;</span></a>
-          <a class="card-link card-link--muted" href="https://github.com/LMS147/Contract-Monthly-Claim-System-" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
+          <a class="card-link" href="../projects/contract-claim-system.html" aria-label="View the Contract Monthly Claim System case study">View Case Study <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+          <a class="card-link card-link--muted" href="https://github.com/LMS147/Contract-Monthly-Claim-System-" target="_blank" rel="noopener">GitHub <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
         </div>
       </article>
         <!-- RELATED:END --></div>
@@ -215,10 +207,10 @@
     <div>
       <span class="footer-heading">Connect</span>
       <div class="footer-links">
-        <a href="https://github.com/LMS147" target="_blank" rel="noopener">GitHub &#8599;</a>
-        <a href="https://www.linkedin.com/in/mashaole-letsoalo" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+        <a href="https://github.com/LMS147" target="_blank" rel="noopener">GitHub <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+        <a href="https://www.linkedin.com/in/mashaole-letsoalo" target="_blank" rel="noopener">LinkedIn <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
         <a href="mailto:mashaoleshaolin0@gmail.com">Email</a>
-        <a href="../assets/documents/Software_Developer_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) &#8595;</a>
+        <a href="../assets/documents/Software_Developer_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) <span class="material-symbols-outlined" aria-hidden="true">download</span></a>
       </div>
     </div>
   </div>

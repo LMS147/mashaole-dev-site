@@ -28,10 +28,11 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261225-layout">
-<link rel="stylesheet" href="../assets/css/pages.css?v=20261225-layout">
-<noscript><style>.reveal, .reveal * { opacity: 1 !important; transform: none !important; } .hero-badge, .hero-name, .hero-role, .hero-desc, .hero-actions, .hero-meta, .hero-image-frame, .hero-scroll { opacity: 1 !important; } @media (max-width: 860px) { .hamburger, .close-btn { display: none; } .nav-links { position: static; visibility: visible; transform: none; opacity: 1; width: 100%; height: auto; padding: 1rem; flex-direction: row; flex-wrap: wrap; gap: 1rem; } header { position: static; } nav { flex-wrap: wrap; } }</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Montserrat:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261225-faithful">
+<link rel="stylesheet" href="../assets/css/pages.css?v=20261225-faithful">
+<noscript><style>@media (max-width: 860px) { .hamburger, .close-btn { display: none; } .nav-links { position: static; visibility: visible; transform: none; opacity: 1; width: 100%; height: auto; padding: 1rem; flex-direction: row; flex-wrap: wrap; gap: 1rem; } header { position: static; } nav { flex-wrap: wrap; } }</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,28 +53,19 @@
 </head>
 
 <body>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
   <nav aria-label="Main navigation">
     <a href="../index.html" class="logo" aria-label="Mashaole Letsoalo — home">M<span>.</span>LETSOALO</a>
     <div class="nav-overlay" id="navOverlay" hidden></div>
     <div class="nav-links" id="navLinks">
-      <button class="close-btn" id="closeBtn" aria-label="Close menu">&#10005;</button>
       <a href="../index.html">Home</a><a href="../pages/about.html" aria-current="page" class="active">About</a><a href="../pages/projects.html">Projects</a><a href="../pages/experience.html">Experience</a><a href="../pages/contact.html" class="nav-cta">Contact</a>
     </div>
-    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
   </nav>
 </header>
 <main id="main" class="page-main">
 <section class="page-hero">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-glow2" aria-hidden="true"></div>
   <div class="page-hero-inner">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">About</li></ol></nav>
     <h1 class="page-title">About <span class="accent">Me</span></h1>
@@ -88,7 +80,7 @@
       <p class="about-heading">I build software<br>that <span>solves real problems</span></p>
       <p class="about-body">As <strong>Co-founder and Software Developer at Zyma Systems (Pty) Ltd</strong>, I contribute to designing, developing and maintaining software applications and digital solutions that address business and organisational needs. My work involves different stages of the software development lifecycle, including application design, frontend and backend development, database management, API development, system integration, authentication, testing and deployment.</p>
       <p class="about-body">I work with technologies such as <strong>C#, .NET, ASP.NET Core, JavaScript, SQL, PostgreSQL, Java and Kotlin</strong>, depending on the requirements of each project — from transportation and tutoring platforms to administration portals, mobile apps and desktop software. I completed a <strong>Diploma in Information Technology (Software Development)</strong> at Rosebank College (February 2024 – November 2026), and I keep expanding in API security, AI integration and CI/CD. My approach is straightforward: clean, maintainable code, collaborative delivery, and software that solves a real problem for the people using it.</p>
-      <a href="../pages/contact.html" class="about-link">Let's work together <span aria-hidden="true">&#8594;</span></a>
+      <a href="../pages/contact.html" class="about-link">Let's work together <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
     </div>
     <div>
       <ul class="about-stats">
@@ -104,7 +96,7 @@
 
 <section id="skills">
   <h2 class="section-label">Technical Skills</h2>
-  <div class="skills-grid reveal"><article class="skill-card">
+  <div class="skills-grid reveal"><article class="skill-card"><span class="material-symbols-outlined skill-icon" aria-hidden="true">code</span>
       <p class="skill-cat">Programming</p>
       <h3 class="skill-name">Languages</h3>
       <p class="skill-desc">Strong foundations in object-oriented and structured programming.</p>
@@ -129,7 +121,7 @@
       <h3 class="skill-name">Applications</h3>
       <p class="skill-desc">Native Android apps and structured GUI-based desktop software.</p>
       <ul class="skill-tags"><li class="skill-tag">Android (Kotlin)</li><li class="skill-tag">MVVM</li><li class="skill-tag">Material 3</li><li class="skill-tag">ViewBinding</li><li class="skill-tag">Retrofit / OkHttp</li><li class="skill-tag">Firebase Auth</li><li class="skill-tag">WPF</li><li class="skill-tag">XAML</li></ul>
-    </article><article class="skill-card">
+    </article><article class="skill-card"><span class="material-symbols-outlined skill-icon" aria-hidden="true">build</span>
       <p class="skill-cat">Tools</p>
       <h3 class="skill-name">Development Tools</h3>
       <p class="skill-desc">Version control, automated delivery and tools for deployment and production support.</p>
@@ -155,7 +147,7 @@
   </div>
 
   <h3 class="subsection-label reveal">Certifications</h3>
-  <ul class="cert-grid reveal"><li class="cert-card"><span class="cert-year">2025</span><span class="cert-name">C# (Basic)</span><span class="cert-issuer">HackerRank</span><span class="cert-desc">Core C# fundamentals: OOP, data types, loops and methods.</span></li><li class="cert-card"><span class="cert-year">2024</span><span class="cert-name">Java (Basic)</span><span class="cert-issuer">HackerRank</span><span class="cert-desc">Java syntax, OOP principles and problem-solving.</span></li><li class="cert-card"><span class="cert-year">2024</span><span class="cert-name">JavaScript (Basic)</span><span class="cert-issuer">HackerRank</span><span class="cert-desc">JavaScript fundamentals: variables, functions and logic.</span></li><li class="cert-card"><span class="cert-year">2024</span><span class="cert-name">Problem Solving (Basic)</span><span class="cert-issuer">HackerRank</span><span class="cert-desc">Algorithmic thinking and logical problem-solving.</span></li></ul>
+  <ul class="cert-grid reveal"><li class="cert-card"><span class="material-symbols-outlined cert-icon" aria-hidden="true">verified</span><span class="cert-year">2025</span><span class="cert-name">C# (Basic)</span><span class="cert-issuer">HackerRank</span><span class="cert-desc">Core C# fundamentals: OOP, data types, loops and methods.</span></li><li class="cert-card"><span class="material-symbols-outlined cert-icon" aria-hidden="true">verified</span><span class="cert-year">2024</span><span class="cert-name">Java (Basic)</span><span class="cert-issuer">HackerRank</span><span class="cert-desc">Java syntax, OOP principles and problem-solving.</span></li><li class="cert-card"><span class="material-symbols-outlined cert-icon" aria-hidden="true">verified</span><span class="cert-year">2024</span><span class="cert-name">JavaScript (Basic)</span><span class="cert-issuer">HackerRank</span><span class="cert-desc">JavaScript fundamentals: variables, functions and logic.</span></li><li class="cert-card"><span class="material-symbols-outlined cert-icon" aria-hidden="true">verified</span><span class="cert-year">2024</span><span class="cert-name">Problem Solving (Basic)</span><span class="cert-issuer">HackerRank</span><span class="cert-desc">Algorithmic thinking and logical problem-solving.</span></li></ul>
 </section>
 
 <section id="interests" style="border-bottom:1px solid var(--line)">
@@ -177,7 +169,7 @@
       <ul class="skill-tags"><li class="skill-tag">AI Integration</li><li class="skill-tag">LLM APIs</li><li class="skill-tag">CI/CD (GitHub Actions)</li></ul>
     </article></div>
   <div class="btn-row">
-    <a href="../pages/projects.html" class="btn-primary">View My Projects <span aria-hidden="true">&#8594;</span></a>
+    <a href="../pages/projects.html" class="btn-primary">View My Projects <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
     <a href="../pages/experience.html" class="btn-ghost">See My Experience</a>
   </div>
 </section>
@@ -196,10 +188,10 @@
     <div>
       <span class="footer-heading">Connect</span>
       <div class="footer-links">
-        <a href="https://github.com/LMS147" target="_blank" rel="noopener">GitHub &#8599;</a>
-        <a href="https://www.linkedin.com/in/mashaole-letsoalo" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+        <a href="https://github.com/LMS147" target="_blank" rel="noopener">GitHub <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+        <a href="https://www.linkedin.com/in/mashaole-letsoalo" target="_blank" rel="noopener">LinkedIn <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
         <a href="mailto:mashaoleshaolin0@gmail.com">Email</a>
-        <a href="../assets/documents/Software_Developer_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) &#8595;</a>
+        <a href="../assets/documents/Software_Developer_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) <span class="material-symbols-outlined" aria-hidden="true">download</span></a>
       </div>
     </div>
   </div>

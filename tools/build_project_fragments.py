@@ -36,7 +36,7 @@ def card(p, prefix, with_filters=False, contribution=False):
     github = ""
     if p.get("githubUrl"):
         github = (f'<a class="card-link card-link--muted" href="{esc(p["githubUrl"])}" '
-                  f'target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>')
+                  f'target="_blank" rel="noopener">GitHub <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>')
     return f"""<article class="project-card"{filters}>
         <div class="card-top"><span class="card-num">{esc(p['num'])}</span><span class="card-badge">{esc(p['category'])}</span></div>
         <h3 class="card-title">{esc(p['name'])}</h3>
@@ -45,7 +45,7 @@ def card(p, prefix, with_filters=False, contribution=False):
         {contrib}
         {tags(p)}
         <div class="card-links">
-          <a class="card-link" href="{prefix}{esc(p['caseStudyUrl'])}" aria-label="View the {esc(p['name'])} case study">View Case Study <span aria-hidden="true">&#8594;</span></a>
+          <a class="card-link" href="{prefix}{esc(p['caseStudyUrl'])}" aria-label="View the {esc(p['name'])} case study">View Case Study <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
           {github}
         </div>
       </article>"""
@@ -62,7 +62,7 @@ def row(p, prefix):
         <span class="proj-desc">{esc(p['description'])}</span>{attribution}
       </span>
       <span class="proj-tech">{tech}</span>
-      <span class="proj-arrow" aria-hidden="true">&#8594;</span>
+      <span class="proj-arrow" aria-hidden="true"><span class="material-symbols-outlined">arrow_forward</span></span>
     </a>"""
 
 # ---------- marker handling (insert once, then replace between markers) ----------

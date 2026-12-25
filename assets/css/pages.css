@@ -262,3 +262,100 @@ footer span:nth-child(2) { color: inherit; } /* original rule targeted the old 3
   .page-main { padding-top: 0; }
   .project-card, .feature-card, .challenge-item { break-inside: avoid; }
 }
+
+/* =========================================================
+   FAITHFUL REFERENCE PASS (pages) — see style.css note.
+   ========================================================= */
+.page-hero { padding-top: 0; }
+.page-title .accent { color: var(--accent-2); text-shadow: none; }
+.breadcrumbs ol { font-family: var(--font-mono); font-size: 12px; letter-spacing: .02em; text-transform: none; }
+.breadcrumbs a:hover { color: var(--accent-2); }
+.page-lead { font-size: 16px; line-height: 1.625; }
+.body-copy { font-size: 14px; line-height: 1.6; }
+.fact-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .05em; }
+.fact-value { font-family: var(--font-sans); font-weight: 600; font-size: 16px; }
+.stats-note { font-family: var(--font-mono); font-size: 12px; }
+
+.footer-name span { color: var(--accent-2); }
+.footer-tagline {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .02em;
+  text-transform: none; color: var(--ink-2); line-height: 1.6;
+}
+.footer-heading { font-family: var(--font-mono); font-size: 12px; letter-spacing: .05em; }
+.footer-links a { font-size: 14px; }
+.footer-tagline-note { color: var(--accent-2); }
+
+.filter-btn {
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em;
+  background: var(--surface); border-color: var(--line); color: var(--ink-2);
+  border-radius: var(--radius); padding: 8px 16px; min-height: 40px;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--ink); }
+.filter-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.filter-status { font-family: var(--font-mono); font-size: 12px; color: var(--accent-2); }
+
+.project-card { background: var(--surface); }
+.project-card::before { content: none; }
+.project-card:hover { background: var(--surface-2); border-color: var(--accent); transform: none; }
+.project-card:hover .card-num { color: var(--muted); }
+.card-badge {
+  background: var(--pill-bg); color: var(--pill-ink); border: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .02em;
+  border-radius: 999px; padding: 4px 12px;
+}
+.card-cat { font-family: var(--font-mono); font-size: 12px; letter-spacing: .02em; text-transform: none; color: var(--accent-2); }
+.card-attribution { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; color: var(--accent-2); margin-bottom: .75rem; }
+.card-attribution strong { color: inherit; font-weight: 500; }
+.proj-attribution { font-family: var(--font-mono); font-size: 12px; color: var(--accent-2); }
+.proj-attribution strong { color: inherit; font-weight: 500; }
+.card-desc { font-size: 14px; line-height: 1.6; }
+.card-link {
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em;
+  color: var(--accent-2); border-bottom: none; min-height: 40px;
+}
+.card-link:hover { color: var(--accent-2); gap: .7rem; }
+.card-link--muted { color: var(--ink-2); }
+.card-contrib { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.card-contrib span { font-family: var(--font-mono); font-size: 12px; letter-spacing: .05em; color: var(--accent-2); }
+.zyma-projects-intro { font-size: 14px; line-height: 1.6; }
+
+.case-meta-item { background: var(--surface-2); }
+.case-meta-item dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: .05em; }
+.case-meta-item dd { font-size: 14px; }
+.feature-card { background: var(--surface-2); }
+.feature-card:hover { background: var(--surface-2); }
+.feature-card h3 { font-size: 20px; }
+.feature-card p { font-size: 14px; line-height: 1.6; }
+.bullet-list li { font-size: 14px; line-height: 1.6; padding-left: 1.7rem; }
+.bullet-list li::before {
+  content: 'check_circle';
+  font-family: 'Material Symbols Outlined'; font-weight: normal;
+  font-size: 16px; color: var(--accent-2);
+  top: .1rem;
+}
+.challenge-item { background: var(--surface-2); border-color: var(--line); border-left-color: var(--accent-2); }
+.challenge-item h3 { font-size: 20px; }
+.challenge-item p { font-size: 14px; line-height: 1.6; }
+.note-box { background: var(--surface-2); border-color: var(--line); }
+.note-box h3 { font-size: 20px; }
+.note-box p { font-size: 14px; line-height: 1.6; }
+.note-box a { color: var(--accent-2); }
+
+.contact-form { background: var(--surface-2); border-color: var(--line); }
+.contact-form h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; }
+.contact-form .form-intro { font-size: 14px; line-height: 1.6; }
+.form-field label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .05em; color: var(--muted); }
+.form-field input, .form-field textarea {
+  font-family: var(--font-sans); font-size: 14px;
+  background: var(--bg); border-color: var(--line); border-radius: var(--radius);
+}
+.form-field input::placeholder, .form-field textarea::placeholder { color: var(--muted); }
+.form-field input:focus, .form-field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.form-error { background: var(--error-bg); color: var(--error); border-color: var(--error); font-size: 14px; }
+.form-status { background: var(--pill-bg); color: var(--pill-ink); border-color: var(--line); font-size: 14px; }
+.form-note { color: var(--muted); font-size: 12px; }
+.form-help { font-family: var(--font-mono); font-size: 12px; }
+.text-link {
+  color: var(--accent-2); border-bottom: none;
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em;
+}

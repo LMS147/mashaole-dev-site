@@ -28,10 +28,11 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261225-layout">
-<link rel="stylesheet" href="../assets/css/pages.css?v=20261225-layout">
-<noscript><style>.reveal, .reveal * { opacity: 1 !important; transform: none !important; } .hero-badge, .hero-name, .hero-role, .hero-desc, .hero-actions, .hero-meta, .hero-image-frame, .hero-scroll { opacity: 1 !important; } @media (max-width: 860px) { .hamburger, .close-btn { display: none; } .nav-links { position: static; visibility: visible; transform: none; opacity: 1; width: 100%; height: auto; padding: 1rem; flex-direction: row; flex-wrap: wrap; gap: 1rem; } header { position: static; } nav { flex-wrap: wrap; } }</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Montserrat:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261225-faithful">
+<link rel="stylesheet" href="../assets/css/pages.css?v=20261225-faithful">
+<noscript><style>@media (max-width: 860px) { .hamburger, .close-btn { display: none; } .nav-links { position: static; visibility: visible; transform: none; opacity: 1; width: 100%; height: auto; padding: 1rem; flex-direction: row; flex-wrap: wrap; gap: 1rem; } header { position: static; } nav { flex-wrap: wrap; } }</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,28 +53,19 @@
 </head>
 
 <body>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
   <nav aria-label="Main navigation">
     <a href="../index.html" class="logo" aria-label="Mashaole Letsoalo — home">M<span>.</span>LETSOALO</a>
     <div class="nav-overlay" id="navOverlay" hidden></div>
     <div class="nav-links" id="navLinks">
-      <button class="close-btn" id="closeBtn" aria-label="Close menu">&#10005;</button>
       <a href="../index.html">Home</a><a href="../pages/about.html">About</a><a href="../pages/projects.html">Projects</a><a href="../pages/experience.html" aria-current="page" class="active">Experience</a><a href="../pages/contact.html" class="nav-cta">Contact</a>
     </div>
-    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
   </nav>
 </header>
 <main id="main" class="page-main">
 <section class="page-hero">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-glow2" aria-hidden="true"></div>
   <div class="page-hero-inner">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Experience</li></ol></nav>
     <h1 class="page-title">My <span class="accent">Experience</span></h1>
@@ -114,8 +106,8 @@
         <p class="card-contrib"><span>My contribution</span>Designed and developed the ASP.NET Core REST API through Zyma Systems (Pty) Ltd (Dec 2025) — Auth, Rides, Parcels and Users endpoints with an EF Core data model and auth service. The public repository contains the platform front-end.</p>
         <ul class="skill-tags card-tags"><li class="skill-tag">C#</li><li class="skill-tag">ASP.NET Core</li><li class="skill-tag">EF Core</li><li class="skill-tag">JavaScript</li></ul>
         <div class="card-links">
-          <a class="card-link" href="../projects/marcus-logistics.html" aria-label="View the Marcus Logistics System case study">View Case Study <span aria-hidden="true">&#8594;</span></a>
-          <a class="card-link card-link--muted" href="https://github.com/zymasystems/Marcus-Logistics-System" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
+          <a class="card-link" href="../projects/marcus-logistics.html" aria-label="View the Marcus Logistics System case study">View Case Study <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+          <a class="card-link card-link--muted" href="https://github.com/zymasystems/Marcus-Logistics-System" target="_blank" rel="noopener">GitHub <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
         </div>
       </article>
 <article class="project-card">
@@ -126,8 +118,8 @@
         <p class="card-contrib"><span>My contribution</span>Designed and developed the portal for His Grace Ministries through Zyma Systems (Pty) Ltd — MVC frontend and Web API architecture, PostgreSQL/EF Core data layer, Identity-based roles, direct gallery uploads to Cloudflare R2, and the editorial workflow.</p>
         <ul class="skill-tags card-tags"><li class="skill-tag">C# / .NET 10</li><li class="skill-tag">ASP.NET Core MVC &amp; Web API</li><li class="skill-tag">PostgreSQL</li><li class="skill-tag">Cloudflare R2</li></ul>
         <div class="card-links">
-          <a class="card-link" href="../projects/fhgm-administration-portal.html" aria-label="View the FHGM Administration Portal case study">View Case Study <span aria-hidden="true">&#8594;</span></a>
-          <a class="card-link card-link--muted" href="https://github.com/zymasystems/FHGM-Admin" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
+          <a class="card-link" href="../projects/fhgm-administration-portal.html" aria-label="View the FHGM Administration Portal case study">View Case Study <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+          <a class="card-link card-link--muted" href="https://github.com/zymasystems/FHGM-Admin" target="_blank" rel="noopener">GitHub <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
         </div>
       </article>
 <article class="project-card">
@@ -138,12 +130,12 @@
         <p class="card-contrib"><span>My contribution</span>Designed and developed the portal through Zyma Systems (Pty) Ltd — multi-role Identity areas, EF Core/PostgreSQL domain and admin REST API, lesson/invoice/payment workflows, and n8n transactional-email integration (live delivery not claimed).</p>
         <ul class="skill-tags card-tags"><li class="skill-tag">.NET 10</li><li class="skill-tag">ASP.NET Core MVC</li><li class="skill-tag">EF Core</li><li class="skill-tag">PostgreSQL</li><li class="skill-tag">n8n</li></ul>
         <div class="card-links">
-          <a class="card-link" href="../projects/tholulwazi-tutoring-portal.html" aria-label="View the Tholulwazi Tutoring Portal case study">View Case Study <span aria-hidden="true">&#8594;</span></a>
-          <a class="card-link card-link--muted" href="https://github.com/zymasystems/Tholulwazi-Portals" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
+          <a class="card-link" href="../projects/tholulwazi-tutoring-portal.html" aria-label="View the Tholulwazi Tutoring Portal case study">View Case Study <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+          <a class="card-link card-link--muted" href="https://github.com/zymasystems/Tholulwazi-Portals" target="_blank" rel="noopener">GitHub <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
         </div>
       </article>
         <!-- PROJECTS:EXPERIENCE:END --></div>
-    <a href="../pages/projects.html" class="text-link">Browse all projects <span aria-hidden="true">&#8594;</span></a>
+    <a href="../pages/projects.html" class="text-link">Browse all projects <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
   </div>
 
   <h3 class="subsection-label reveal">What I Can Help With</h3>
@@ -167,7 +159,7 @@
   <h3 class="subsection-label reveal">Professional Development</h3>
   <p class="body-copy">Beyond my Zyma Systems (Pty) Ltd project work I keep building: expanding my expertise in <strong>API security</strong>, <strong>AI integration</strong> and <strong>CI/CD</strong> — the direction StudyTrack's LLM assistant and GitHub Actions pipelines already point in. I treat learning as part of the craft: clean, maintainable code and collaborative delivery on every project, and I am careful to describe work in progress as work in progress.</p>
   <div class="btn-row">
-    <a href="../pages/contact.html" class="btn-primary">Contact Me <span aria-hidden="true">&#8594;</span></a>
+    <a href="../pages/contact.html" class="btn-primary">Contact Me <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
     <a href="../pages/projects.html" class="btn-ghost">View Projects</a>
   </div>
 </section>
@@ -186,10 +178,10 @@
     <div>
       <span class="footer-heading">Connect</span>
       <div class="footer-links">
-        <a href="https://github.com/LMS147" target="_blank" rel="noopener">GitHub &#8599;</a>
-        <a href="https://www.linkedin.com/in/mashaole-letsoalo" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+        <a href="https://github.com/LMS147" target="_blank" rel="noopener">GitHub <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+        <a href="https://www.linkedin.com/in/mashaole-letsoalo" target="_blank" rel="noopener">LinkedIn <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
         <a href="mailto:mashaoleshaolin0@gmail.com">Email</a>
-        <a href="../assets/documents/Software_Developer_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) &#8595;</a>
+        <a href="../assets/documents/Software_Developer_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) <span class="material-symbols-outlined" aria-hidden="true">download</span></a>
       </div>
     </div>
   </div>
