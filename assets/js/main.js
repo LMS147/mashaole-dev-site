@@ -5,83 +5,9 @@
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------------- Mobile navigation ---------------- */
-  const nav       = $('header nav');
-  const hamburger = $('#hamburger');
-  const navLinks  = $('#navLinks');
-  const closeBtn  = $('#closeBtn');
-  const overlay   = $('#navOverlay');
-
-  function openMenu() {
-    navLinks.classList.add('active');
-    hamburger.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('nav-open');
-    overlay.hidden = false;
-    requestAnimationFrame(() => overlay.classList.add('show'));
-    // move focus into the panel for keyboard users
-    const first = navLinks.querySelector('a');
-    if (first) first.focus({ preventScroll: true });
-  }
-
-  function closeMenu(returnFocus) {
-    navLinks.classList.remove('active');
-    hamburger.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('nav-open');
-    overlay.classList.remove('show');
-    setTimeout(() => { overlay.hidden = true; }, 350);
-    if (returnFocus) hamburger.focus({ preventScroll: true });
-  }
-
-  const isOpen = () => navLinks.classList.contains('active');
-
-  hamburger.addEventListener('click', () => (isOpen() ? closeMenu(true) : openMenu()));
-  closeBtn.addEventListener('click', () => closeMenu(true));
-  overlay.addEventListener('click', () => closeMenu(false));
-  $$('.nav-links a').forEach(a => a.addEventListener('click', () => closeMenu(false)));
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && isOpen()) closeMenu(true);
-    // simple focus trap while the drawer is open
-    if (e.key === 'Tab' && isOpen()) {
-      const items = [closeBtn, ...$$('.nav-links a')];
-      const first = items[0], last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
-
-  // Close the drawer if the viewport grows past the mobile breakpoint
-  window.matchMedia('(min-width: 861px)').addEventListener('change', e => {
-    if (e.matches && isOpen()) closeMenu(false);
-  });
-
-  /* ---------------- Scroll: nav state, progress bar, active link ------------- */
-  const progress = $('#scrollProgress');
-  const sections = $$('main section[id]');
-  const linkFor  = {};
-  $$('.nav-links a[href^="#"]').forEach(a => { linkFor[a.getAttribute('href').slice(1)] = a; });
-
-  let ticking = false;
-  function onScroll() {
-    const y = window.scrollY;
-
-    nav.classList.toggle('scrolled', y > 20);
-
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
-
-    // active nav link
-    let current = '';
-    const line = y + window.innerHeight * 0.35;
-    sections.forEach(s => { if (s.offsetTop <= line) current = s.id; });
-    Object.entries(linkFor).forEach(([id, a]) => a.classList.toggle('active', id === current));
-
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  onScroll();
+  /* ---------------- Auto-updating footer year ---------------- */
+  const yearEl = $('#autoYear');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ---------------- Reveal on scroll ---------------- */
   const reveals = $$('.reveal');
@@ -126,9 +52,9 @@
 
   /* ---------------- Custom cursor (fine pointers only) ---------------- */
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (finePointer && !reduceMotion) {
-    const dot  = $('#cursor');
-    const ring = $('#cursorRing');
+  const dot  = $('#cursor');
+  const ring = $('#cursorRing');
+  if (finePointer && !reduceMotion && dot && ring) {
     let mx = window.innerWidth / 2, my = window.innerHeight / 2;
     let rx = mx, ry = my;
     let visible = false;
@@ -152,12 +78,12 @@
 
     // Grow on interactive elements — delegated so it survives DOM changes
     document.addEventListener('mouseover', e => {
-      if (e.target.closest('a, button, .skill-card, .stat-item')) {
+      if (e.target.closest('a, button, .skill-card, .stat-item, .project-card')) {
         dot.classList.add('is-hover'); ring.classList.add('is-hover');
       }
     });
     document.addEventListener('mouseout', e => {
-      if (e.target.closest('a, button, .skill-card, .stat-item')) {
+      if (e.target.closest('a, button, .skill-card, .stat-item, .project-card')) {
         dot.classList.remove('is-hover'); ring.classList.remove('is-hover');
       }
     });
@@ -178,7 +104,6 @@
   }
 
   function fixObfuscatedEmails() {
-    // Placeholder spans/anchors carrying the encoded address
     $$('.__cf_email__[data-cfemail]').forEach(el => {
       const addr = cfDecode(el.dataset.cfemail);
       if (!addr) return;
@@ -188,7 +113,6 @@
       if (link) link.href = 'mailto:' + addr;
     });
 
-    // Anchors whose href became /cdn-cgi/l/email-protection#<hex>
     $$('a[href*="/cdn-cgi/l/email-protection"]').forEach(a => {
       const hash = a.getAttribute('href').split('#')[1];
       if (!hash) return;
@@ -200,22 +124,65 @@
     });
   }
   fixObfuscatedEmails();
-  // Cloudflare injects late on some setups — re-run once after load.
   window.addEventListener('load', () => setTimeout(fixObfuscatedEmails, 300));
 
-  /* ---------------- Smooth anchor scroll with nav offset ---------------- */
-  $$('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const id = a.getAttribute('href');
-      if (id === '#' || id.length < 2) return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      if (target.tagName === 'DETAILS') target.open = true;
-      const top = target.getBoundingClientRect().top + window.scrollY - (nav.offsetHeight + 12);
-      window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
-      history.replaceState(null, '', id);
+  /* ---------------- Project filters (Projects page) ---------------- */
+  const filterBtns = $$('.filter-btn');
+  const projectsGrid = $('#projectsGrid');
+  const filterStatus = $('#filterStatus');
+  if (filterBtns.length && projectsGrid) {
+    const cards = $$('.project-card', projectsGrid);
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        const filter = btn.dataset.filter || 'all';
+        let shown = 0;
+        cards.forEach(card => {
+          const cats = (card.dataset.categories || '').split(' ');
+          const show = filter === 'all' || cats.includes(filter);
+          card.hidden = !show;
+          if (show) shown += 1;
+        });
+        if (filterStatus) {
+          filterStatus.textContent = filter === 'all'
+            ? `Showing all ${cards.length} projects.`
+            : `Showing ${shown} of ${cards.length} projects.`;
+        }
+      });
     });
-  });
+  }
 
+  /* ---------------- Contact compose form (Contact page) ----------------
+     This static site cannot send mail itself. The form opens the visitor's
+     own email app with the message prefilled (mailto:) and says so plainly.
+     Without JavaScript, the form's mailto action still works natively. */
+  const contactForm = $('#contactForm');
+  if (contactForm) {
+    const formStatus = $('#formStatus');
+    const formError  = $('#formError');
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!contactForm.checkValidity()) {
+        if (formError) {
+          formError.textContent = 'Please complete the highlighted fields with a valid email address.';
+          formError.hidden = false;
+        }
+        contactForm.reportValidity();
+        return;
+      }
+      const data = new FormData(contactForm);
+      const name    = String(data.get('name') || '').trim();
+      const email   = String(data.get('email') || '').trim();
+      const subject = String(data.get('subject') || '').trim();
+      const message = String(data.get('message') || '').trim();
+      const body = `${message}\n\n— ${name}\nReply to: ${email}`;
+      const mailto = `mailto:mashaoleshaolin0@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (formError) formError.hidden = true;
+      window.location.href = mailto;
+      if (formStatus) {
+        formStatus.textContent = 'Your email app should now open with your message addressed to mashaoleshaolin0@gmail.com. Nothing was sent through this website — press send in your email app to deliver it.';
+        formStatus.hidden = false;
+      }
+    });
+  }
 })();
