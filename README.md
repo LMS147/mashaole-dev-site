@@ -59,6 +59,22 @@ Pushing to `main` triggers `.github/workflows/static.yml`, which uploads the rep
 as the GitHub Pages artifact. The custom domain is `mletsoalo.co.za` (see `CNAME` and
 GitHub repo Settings → Pages — keep the two in sync).
 
+## Project information — single source of truth
+
+All project names, categories, attributions, descriptions, technology lists and GitHub/case-study
+links live in **`project-data.json`** (badge = category; the line under each title = attribution).
+After editing it, regenerate the static HTML fragments and verify consistency:
+
+```bash
+python3 tools/build_project_fragments.py
+python3 tools/check_project_consistency.py
+```
+
+The generator writes marked regions in `index.html`, `pages/projects.html`,
+`pages/experience.html` and every case page's Related Projects grid, plus the
+Category/Attribution/Key Technologies meta on the three Zyma case studies.
+Output stays plain static HTML (SEO-friendly, works without JavaScript).
+
 ## Notes
 
 - **Contact form:** GitHub Pages cannot process submissions, so the form on the Contact
