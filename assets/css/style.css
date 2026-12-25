@@ -755,6 +755,14 @@ section > * { max-width: var(--maxw); margin-inline: auto; }
 }
 .cl-arrow { margin-left: auto; color: var(--muted); transition: transform .3s var(--ease), color .3s var(--ease); }
 
+/* Contact icons use the existing accent colour and stay readable on phones.
+   (Moved here from an inline <style> block in the old single-page index.html.) */
+.cl-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 12px; color: var(--accent); background: var(--surface); transition: border-color .2s, background .2s; }
+.cl-icon svg { display: block; width: 22px; height: 22px; }
+.contact-link:hover .cl-icon, .contact-link:focus-visible .cl-icon { border-color: currentColor; background: var(--surface-2); }
+.contact-link .cl-text { flex: 1; min-width: 0; }
+@media (max-width: 560px) { .contact-link { gap: .75rem; } .cl-icon { flex-basis: 36px; width: 36px; height: 36px; border-radius: 10px; } .cl-icon svg { width: 20px; height: 20px; } }
+
 /* ---------- FOOTER ---------- */
 footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
