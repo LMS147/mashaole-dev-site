@@ -3,91 +3,10 @@
 
   const $  = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------------- Auto-updating footer year ---------------- */
   const yearEl = $('#autoYear');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  /* ---------------- Reveal on scroll ---------------- */
-  const reveals = $$('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const io = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-    reveals.forEach(r => io.observe(r));
-  } else {
-    reveals.forEach(r => r.classList.add('visible'));
-  }
-
-  /* ---------------- Animated stat counters ---------------- */
-  const stats = $$('.stat-num[data-count]');
-  if ('IntersectionObserver' in window && !reduceMotion && stats.length) {
-    const so = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el     = entry.target;
-        const target = parseInt(el.dataset.count, 10);
-        const suffix = el.dataset.suffix || '';
-        const start  = performance.now();
-        const dur    = 1100;
-
-        (function step(now) {
-          const p = Math.min((now - start) / dur, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(target * eased) + suffix;
-          if (p < 1) requestAnimationFrame(step);
-        })(start);
-
-        obs.unobserve(el);
-      });
-    }, { threshold: 0.5 });
-    stats.forEach(s => so.observe(s));
-  }
-
-  /* ---------------- Custom cursor (fine pointers only) ---------------- */
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const dot  = $('#cursor');
-  const ring = $('#cursorRing');
-  if (finePointer && !reduceMotion && dot && ring) {
-    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-    let rx = mx, ry = my;
-    let visible = false;
-
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
-      if (!visible) { visible = true; dot.style.opacity = '1'; ring.style.opacity = '.3'; }
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', () => {
-      dot.style.opacity = '0'; ring.style.opacity = '0'; visible = false;
-    });
-
-    (function loop() {
-      rx += (mx - rx) * 0.14;
-      ry += (my - ry) * 0.14;
-      ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
-      requestAnimationFrame(loop);
-    })();
-
-    // Grow on interactive elements — delegated so it survives DOM changes
-    document.addEventListener('mouseover', e => {
-      if (e.target.closest('a, button, .skill-card, .stat-item, .project-card')) {
-        dot.classList.add('is-hover'); ring.classList.add('is-hover');
-      }
-    });
-    document.addEventListener('mouseout', e => {
-      if (e.target.closest('a, button, .skill-card, .stat-item, .project-card')) {
-        dot.classList.remove('is-hover'); ring.classList.remove('is-hover');
-      }
-    });
-  }
 
   /* ---------------- Cloudflare email-obfuscation fallback ----------------
      Cloudflare's Scrape Shield rewrites mailto links into

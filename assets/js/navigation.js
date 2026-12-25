@@ -8,7 +8,6 @@
   const nav       = $('header nav');
   const hamburger = $('#hamburger');
   const navLinks  = $('#navLinks');
-  const closeBtn  = $('#closeBtn');
   const overlay   = $('#navOverlay');
 
   if (!nav || !hamburger || !navLinks) return;
@@ -40,7 +39,6 @@
   const isOpen = () => navLinks.classList.contains('active');
 
   hamburger.addEventListener('click', () => (isOpen() ? closeMenu(true) : openMenu()));
-  if (closeBtn) closeBtn.addEventListener('click', () => closeMenu(true));
   if (overlay) overlay.addEventListener('click', () => closeMenu(false));
   $$('.nav-links a').forEach(a => a.addEventListener('click', () => closeMenu(false)));
 
@@ -48,7 +46,7 @@
     if (e.key === 'Escape' && isOpen()) closeMenu(true);
     // simple focus trap while the drawer is open
     if (e.key === 'Tab' && isOpen()) {
-      const items = [closeBtn, ...$$('.nav-links a')].filter(Boolean);
+      const items = $$('.nav-links a');
       const first = items[0], last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -60,22 +58,4 @@
     if (e.matches && isOpen()) closeMenu(false);
   });
 
-  /* ---------------- Scroll: nav state + progress bar ----------------
-     (Active-link state is no longer scrollspy: in the multi-page site it is
-     set in static markup via aria-current="page" on the current page.) */
-  const progress = $('#scrollProgress');
-  let ticking = false;
-  function onScroll() {
-    const y = window.scrollY;
-    nav.classList.toggle('scrolled', y > 20);
-    if (progress) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
-    }
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  onScroll();
 })();
