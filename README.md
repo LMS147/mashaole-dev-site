@@ -16,7 +16,9 @@ pages/
   experience.html           Zyma Systems experience, practical work, capabilities
   contact.html              Verified contact links + email compose form (opens your mail app)
 projects/
-  marcus-logistics.html     Case study — transportation platform backend (client work)
+  marcus-logistics.html     Case study — transportation platform (front-end + Dec 2025 REST API)
+  fhgm-administration-portal.html Case study — FHGM church administration & content portal
+  tholulwazi-tutoring-portal.html Case study — Tholulwazi multi-role tutoring platform
   studytrack.html           Case study — Android study planner with LLM assistant
   contract-claim-system.html Case study — ASP.NET Core MVC claims system
   fintrack-pro.html         Case study — Android finance tracker
