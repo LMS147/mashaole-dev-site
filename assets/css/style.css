@@ -130,7 +130,8 @@ header nav {
 /* Mobile drawer pieces: the link list is transparent on desktop (links lay
    out exactly as before); drawer chrome only appears in the mobile drawer. */
 .nav-list { display: contents; }
-.drawer-header, .drawer-divider, .drawer-socials, .drawer-footer, .drawer-arrow { display: none; }
+.drawer-header, .drawer-divider, .drawer-socials, .drawer-footer { display: none; }
+.nav-links .drawer-arrow { display: none; }
 
 
 .nav-cta {
@@ -832,7 +833,7 @@ footer span:nth-child(2) { color: var(--accent); }
   }
   .nav-list a.nav-cta:hover { background: var(--surface-3); }
   .nav-list a.nav-cta.active { color: var(--accent) !important; background: rgba(0,229,255,.08); }
-  .drawer-arrow {
+  .nav-links .drawer-arrow {
     display: block; flex: none;
     font-size: 20px; color: var(--muted);
     transition: transform .15s var(--ease), color .15s var(--ease);
