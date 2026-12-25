@@ -8,6 +8,7 @@
   const nav       = $('header nav');
   const hamburger = $('#hamburger');
   const navLinks  = $('#navLinks');
+  const closeBtn  = $('#drawerClose');
   const overlay   = $('#navOverlay');
 
   if (!nav || !hamburger || !navLinks) return;
@@ -20,8 +21,8 @@
       overlay.hidden = false;
       requestAnimationFrame(() => overlay.classList.add('show'));
     }
-    // move focus into the panel for keyboard users
-    const first = navLinks.querySelector('a');
+    // move focus to the drawer's close button for keyboard users
+    const first = closeBtn || navLinks.querySelector('a');
     if (first) first.focus({ preventScroll: true });
   }
 
@@ -39,6 +40,7 @@
   const isOpen = () => navLinks.classList.contains('active');
 
   hamburger.addEventListener('click', () => (isOpen() ? closeMenu(true) : openMenu()));
+  if (closeBtn) closeBtn.addEventListener('click', () => closeMenu(true));
   if (overlay) overlay.addEventListener('click', () => closeMenu(false));
   $$('.nav-links a').forEach(a => a.addEventListener('click', () => closeMenu(false)));
 
@@ -46,7 +48,7 @@
     if (e.key === 'Escape' && isOpen()) closeMenu(true);
     // simple focus trap while the drawer is open
     if (e.key === 'Tab' && isOpen()) {
-      const items = $$('.nav-links a');
+      const items = $$('#navLinks a, #navLinks button');
       const first = items[0], last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }

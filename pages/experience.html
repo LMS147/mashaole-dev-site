@@ -30,16 +30,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Montserrat:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261225-navbtn">
-<link rel="stylesheet" href="../assets/css/pages.css?v=20261225-navbtn">
-<noscript><style>@media (max-width: 860px) { .hamburger, .close-btn { display: none; } .nav-links { position: static; visibility: visible; transform: none; opacity: 1; width: 100%; height: auto; padding: 1rem; flex-direction: row; flex-wrap: wrap; gap: 1rem; } header { position: static; } nav { flex-wrap: wrap; } }</style></noscript>
+<link rel="stylesheet" href="../assets/css/style.css?v=20261225-drawer">
+<link rel="stylesheet" href="../assets/css/pages.css?v=20261225-drawer">
+<noscript><style>@media (max-width: 860px) { .hamburger, .drawer-close { display: none !important; } .nav-links { position: static; visibility: visible; transform: none; width: 100%; height: auto; border: 0; box-shadow: none; } .nav-list { display: flex; flex-direction: row; flex-wrap: wrap; } .drawer-header, .drawer-divider, .drawer-socials, .drawer-footer { display: none; } header { position: static; } nav { flex-wrap: wrap; } }</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "@id": "https://mletsoalo.co.za/pages/experience.html#webpage",
   "url": "https://mletsoalo.co.za/pages/experience.html",
-  "name": "Experience | Mashaole Letsoalo \u2014 Software Developer",
+  "name": "Experience | Mashaole Letsoalo — Software Developer",
   "description": "Professional experience of Mashaole Letsoalo: Co-founder & Software Developer at Zyma Systems (Pty) Ltd (Pretoria), designing and developing web applications, APIs and digital solutions with C#, .NET, JavaScript and Python.",
   "inLanguage": "en-ZA",
   "isPartOf": {
@@ -59,7 +59,27 @@
     <a href="../index.html" class="logo" aria-label="Mashaole Letsoalo — home">M<span>.</span>LETSOALO</a>
     <div class="nav-overlay" id="navOverlay" hidden></div>
     <div class="nav-links" id="navLinks">
-      <a href="../index.html">Home</a><a href="../pages/about.html">About</a><a href="../pages/projects.html">Projects</a><a href="../pages/experience.html" aria-current="page" class="active">Experience</a><a href="../pages/contact.html" class="nav-cta">Contact</a>
+      <div class="drawer-header">
+        <a class="drawer-brand" href="../index.html" aria-label="Mashaole Letsoalo — home">M<span>.</span>LETSOALO</a>
+        <button class="drawer-close" id="drawerClose" aria-label="Close menu"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      </div>
+      <div class="nav-list">
+        <a href="../index.html">Home<span class="material-symbols-outlined drawer-arrow" aria-hidden="true">arrow_forward</span></a>
+        <a href="../pages/about.html">About<span class="material-symbols-outlined drawer-arrow" aria-hidden="true">arrow_forward</span></a>
+        <a href="../pages/projects.html">Projects<span class="material-symbols-outlined drawer-arrow" aria-hidden="true">arrow_forward</span></a>
+        <a href="../pages/experience.html" aria-current="page" class="active">Experience<span class="material-symbols-outlined drawer-arrow" aria-hidden="true">arrow_forward</span></a>
+        <a href="../pages/contact.html" class="nav-cta">Contact<span class="material-symbols-outlined drawer-arrow" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div class="drawer-divider" aria-hidden="true"></div>
+      <div class="drawer-socials">
+        <a href="https://github.com/LMS147" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">code</span><span>GitHub</span><span class="material-symbols-outlined drawer-ext" aria-hidden="true">open_in_new</span></a>
+        <a href="https://www.linkedin.com/in/mashaole-letsoalo" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">work</span><span>LinkedIn</span><span class="material-symbols-outlined drawer-ext" aria-hidden="true">open_in_new</span></a>
+        <a href="mailto:mashaoleshaolin0@gmail.com"><span class="material-symbols-outlined" aria-hidden="true">mail</span><span>Email</span></a>
+      </div>
+      <div class="drawer-footer">
+        <p class="drawer-tagline">Building software. Solving problems.</p>
+        <p class="drawer-copy">&copy; <span class="auto-year">2026</span> Mashaole Letsoalo</p>
+      </div>
     </div>
     <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
   </nav>
